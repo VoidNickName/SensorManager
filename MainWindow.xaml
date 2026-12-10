@@ -11,6 +11,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
             <Border Grid.Row="0">
@@ -45,6 +46,7 @@
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="20"/>
                                 <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="auto"/>
                             </Grid.ColumnDefinitions>
 
                             <Button
@@ -55,14 +57,14 @@
                                 local:IconProperties.IconSize="12"
                                 AutomationProperties.Name="Search"
                                 HorizontalAlignment="Center"
-                                VerticalAlignment="Center" />
+                                VerticalAlignment="Center" Click="SearchButton_Click" />
                             <TextBox
                                 Grid.Column="1"
                                 x:Name="SearchTextBox"
                                 VerticalContentAlignment="Center"
                                 Background="{x:Null}"
                                 BorderBrush="{x:Null}"
-                                Text="" />
+                                Text="" KeyDown="SearchTextBox_KeyDown" />
                             <TextBlock
                                 Grid.Column="1"
                                 Text="Search..."
@@ -86,6 +88,9 @@
                                     </Style>
                                 </TextBlock.Style>
                             </TextBlock>
+                            <ComboBox
+                                Grid.Column="2"
+                                x:Name="SearchComboBox" VerticalContentAlignment="Center" />
                         </Grid>
                     </Border>
                 </Grid>
@@ -128,7 +133,8 @@
                         x:Name="LowerLimitTextBox"
                         VerticalContentAlignment="Center"
                         Margin="8px"
-                        BorderBrush="{x:Null}">
+                        BorderBrush="{x:Null}"
+                        TextChanged="LimitTextBox_TextChanged">
                         <TextBox.Background>
                             <SolidColorBrush Color="{DynamicResource DarkPrimaryTextColor}"/>
                         </TextBox.Background>
@@ -146,7 +152,8 @@
                         x:Name="UpperLimitTextBox"
                         VerticalContentAlignment="Center"
                         Margin="8px"
-                        BorderBrush="{x:Null}">
+                        BorderBrush="{x:Null}"
+                        TextChanged="LimitTextBox_TextChanged">
                         <TextBox.Background>
                             <SolidColorBrush Color="{DynamicResource DarkPrimaryTextColor}"/>
                         </TextBox.Background>
@@ -167,7 +174,7 @@
                         local:IconProperties.IconSize="20"
                         AutomationProperties.Name="left"
                         HorizontalAlignment="Center"
-                        VerticalAlignment="Center" />
+                        VerticalAlignment="Center" Click="LeftButton_Click" />
 
                     <Grid Grid.Column="1">
                         <Grid.RowDefinitions>
@@ -175,6 +182,8 @@
                             <RowDefinition Height="10*"/>
                             <RowDefinition Height="1*"/>
                             <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="1*"/>
+                            <RowDefinition Height="auto"/>
                             <RowDefinition Height="1*"/>
                         </Grid.RowDefinitions>
 
@@ -193,11 +202,7 @@
                             CanUserAddRows="False"
                             IsReadOnly="True"
                             HorizontalScrollBarVisibility="Auto"
-                            VerticalScrollBarVisibility="Auto" >
-                            <DataGrid.Background>
-                                <SolidColorBrush Color="{DynamicResource DarkPrimaryTextColor}"/>
-                            </DataGrid.Background>
-                        </DataGrid>
+                            VerticalScrollBarVisibility="Hidden" />
 
                         <DataGrid 
                             Grid.Row="3"
@@ -206,11 +211,18 @@
                             CanUserAddRows="False"
                             IsReadOnly="True"
                             HorizontalScrollBarVisibility="Disabled"
-                            VerticalScrollBarVisibility="Disabled">
-                            <DataGrid.Background>
-                                <SolidColorBrush Color="{DynamicResource DarkPrimaryTextColor}"/>
-                            </DataGrid.Background>
-                        </DataGrid>
+                            VerticalScrollBarVisibility="Disabled"
+                            HeadersVisibility="None"
+                            ColumnWidth="*" />
+
+                        <Grid Grid.Row="5">
+                            <Label
+                                x:Name="FeedbackLabel"
+                                Content="Please load a dataset to get started"
+                                Foreground="{StaticResource SecondaryTextBrush}"
+                                HorizontalContentAlignment="Center"
+                                Margin="8,4" />
+                        </Grid>
 
                     </Grid>
 
@@ -222,7 +234,7 @@
                         local:IconProperties.IconSize="20"
                         AutomationProperties.Name="right"
                         HorizontalAlignment="Center"
-                        VerticalAlignment="Center" />
+                        VerticalAlignment="Center" Click="RightButton_Click" />
 
                 </Grid>
             </Grid>
@@ -243,6 +255,8 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
                 <Button
@@ -250,33 +264,43 @@
                     x:Name="LoadDataButton"
                     Content="Load Data"
                     Click="MenuOption_Click"
-                    Width="100" Height="30"
-                    Background="{x:Null}"
-                    BorderBrush="{x:Null}"/>
+                    Style="{StaticResource MenuOptionButtonStyle}"
+                    Width="100" Height="30"/>
                 <Button
                     Grid.Row="1"
                     x:Name="SaveDataButton"
                     Content="Save Data"
                     Click="MenuOption_Click"
-                    Width="100" Height="30"
-                    Background="{x:Null}"
-                    BorderBrush="{x:Null}"/>
+                    Style="{StaticResource MenuOptionButtonStyle}"
+                    Width="100" Height="30"/>
                 <Button
                     Grid.Row="2"
+                    x:Name="SortButton"
+                    Content="Sort"
+                    Click="MenuOption_Click"
+                    Style="{StaticResource MenuOptionButtonStyle}"
+                    Width="100" Height="30"/>
+                <Button
+                    Grid.Row="3"
                     x:Name="NextButton"
                     Content="Next"
                     Click="MenuOption_Click"
-                    Width="100" Height="30"
-                    Background="{x:Null}"
-                    BorderBrush="{x:Null}"/>
+                    Style="{StaticResource MenuOptionButtonStyle}"
+                    Width="100" Height="30"/>
                 <Button
-                    Grid.Row="3"
+                    Grid.Row="4"
                     x:Name="PreviousButton"
                     Content="Previous"
                     Click="MenuOption_Click"
-                    Width="100" Height="30"
-                    Background="{x:Null}"
-                    BorderBrush="{x:Null}"/>
+                    Style="{StaticResource MenuOptionButtonStyle}"
+                    Width="100" Height="30"/>
+                <Button
+                    Grid.Row="5"
+                    x:Name="DeleteDataButton"
+                    Content="Delete Data"
+                    Click="MenuOption_Click"
+                    Style="{StaticResource MenuOptionButtonStyle}"
+                    Width="100" Height="30"/>
             </Grid>
         </Popup>
     </Grid>
