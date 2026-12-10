@@ -1,0 +1,283 @@
+﻿<Window x:Class="SensorManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SensorManager"
+        mc:Ignorable="d"
+        Title="Sensor Manager" Height="450" Width="800">
+    <Grid>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0">
+                <Border.Background>
+                    <SolidColorBrush Color="{DynamicResource DarkElevatedSurfaceColor}"/>
+                </Border.Background>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="70*"/>
+                        <ColumnDefinition Width="30*"/>
+                    </Grid.ColumnDefinitions>
+
+
+                    <Button
+                        x:Name="MenuButton"
+                        Grid.Column="0"
+                        Style="{StaticResource IconButtonStyle}"
+                        Tag="{StaticResource MenuGeometry}"
+                        AutomationProperties.Name="Menu"
+                        Click="MenuButton_Click"/>
+
+                    <Border
+                        Grid.Column="2"
+                        Margin="8px"
+                        Height="20">
+                        <Border.Background>
+                            <SolidColorBrush Color="{DynamicResource DarkPrimaryTextColor}"/>
+                        </Border.Background>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button
+                                Grid.Column="0"
+                                x:Name="SearchButton"
+                                Style="{StaticResource OnLightButtonStyle}"
+                                Tag="{StaticResource SearchGeometry}"
+                                local:IconProperties.IconSize="12"
+                                AutomationProperties.Name="Search"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center" />
+                            <TextBox
+                                Grid.Column="1"
+                                x:Name="SearchTextBox"
+                                VerticalContentAlignment="Center"
+                                Background="{x:Null}"
+                                BorderBrush="{x:Null}"
+                                Text="" />
+                            <TextBlock
+                                Grid.Column="1"
+                                Text="Search..."
+                                Foreground="{Binding Foreground, ElementName=SearchTextBox}"
+                                Opacity="0.6"
+                                Margin="2,0,0,0"
+                                VerticalAlignment="Center"
+                                IsHitTestVisible="False">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding Text, ElementName=SearchTextBox}" Value="" />
+                                                    <Condition Binding="{Binding IsKeyboardFocused, ElementName=SearchTextBox}" Value="False" />
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Border>
+            <Grid
+                Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Label
+                    Grid.Row="0"
+                    Content="Sensor Manager"
+                    FontSize="24"
+                    FontWeight="Bold"
+                    Margin="16px" HorizontalAlignment="Center"/>
+
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="20*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="20*"/>
+                        <ColumnDefinition Width="20*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="20*"/>
+                        <ColumnDefinition Width="20*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Label
+                        Grid.Column="1"
+                        Content="Lower"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Margin="0 8px"
+                        HorizontalAlignment="Right"/>
+                    <TextBox
+                        Grid.Column="2"
+                        x:Name="LowerLimitTextBox"
+                        VerticalContentAlignment="Center"
+                        Margin="8px"
+                        BorderBrush="{x:Null}">
+                        <TextBox.Background>
+                            <SolidColorBrush Color="{DynamicResource DarkPrimaryTextColor}"/>
+                        </TextBox.Background>
+                    </TextBox>
+
+                    <Label
+                        Grid.Column="4"
+                        Content="Upper"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Margin="0 8px"
+                        HorizontalAlignment="Right"/>
+                    <TextBox
+                        Grid.Column="5"
+                        x:Name="UpperLimitTextBox"
+                        VerticalContentAlignment="Center"
+                        Margin="8px"
+                        BorderBrush="{x:Null}">
+                        <TextBox.Background>
+                            <SolidColorBrush Color="{DynamicResource DarkPrimaryTextColor}"/>
+                        </TextBox.Background>
+                    </TextBox>
+                </Grid>
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="8*"/>
+                        <ColumnDefinition Width="1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button
+                        Grid.Column="0"
+                        x:Name="LeftButton"
+                        Style="{StaticResource IconButtonStyle}"
+                        Tag="{StaticResource LeftArrowGeometry}"
+                        local:IconProperties.IconSize="20"
+                        AutomationProperties.Name="left"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center" />
+
+                    <Grid Grid.Column="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="10*"/>
+                            <RowDefinition Height="1*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="1*"/>
+                        </Grid.RowDefinitions>
+
+                        <Label
+                            Grid.Row="0"
+                            Content="Sensor Data"
+                            FontSize="16"
+                            FontWeight="SemiBold"
+                            Margin="16px"
+                            HorizontalAlignment="Center"/>
+
+                        <DataGrid
+                            Grid.Row="1"
+                            x:Name="SensorDataGrid"
+                            AutoGenerateColumns="True"
+                            CanUserAddRows="False"
+                            IsReadOnly="True"
+                            HorizontalScrollBarVisibility="Auto"
+                            VerticalScrollBarVisibility="Auto" >
+                            <DataGrid.Background>
+                                <SolidColorBrush Color="{DynamicResource DarkPrimaryTextColor}"/>
+                            </DataGrid.Background>
+                        </DataGrid>
+
+                        <DataGrid 
+                            Grid.Row="3"
+                            x:Name="AverageDataGrid"
+                            AutoGenerateColumns="True"
+                            CanUserAddRows="False"
+                            IsReadOnly="True"
+                            HorizontalScrollBarVisibility="Disabled"
+                            VerticalScrollBarVisibility="Disabled">
+                            <DataGrid.Background>
+                                <SolidColorBrush Color="{DynamicResource DarkPrimaryTextColor}"/>
+                            </DataGrid.Background>
+                        </DataGrid>
+
+                    </Grid>
+
+                    <Button
+                        Grid.Column="2"
+                        x:Name="RightButton"
+                        Style="{StaticResource IconButtonStyle}"
+                        Tag="{StaticResource RightArrowGeometry}"
+                        local:IconProperties.IconSize="20"
+                        AutomationProperties.Name="right"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center" />
+
+                </Grid>
+            </Grid>
+        </Grid>
+        <Popup
+            x:Name="MenuPopup"
+            StaysOpen="False"
+            PlacementTarget="{Binding ElementName=MenuButton}"
+            Placement="Bottom"
+            AllowsTransparency="True">
+
+            <Grid x:Name="MenuGrid">
+                <Grid.Background>
+                    <SolidColorBrush Color="{DynamicResource DarkSurfaceColor}"/>
+                </Grid.Background>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Button
+                    Grid.Row="0"
+                    x:Name="LoadDataButton"
+                    Content="Load Data"
+                    Click="MenuOption_Click"
+                    Width="100" Height="30"
+                    Background="{x:Null}"
+                    BorderBrush="{x:Null}"/>
+                <Button
+                    Grid.Row="1"
+                    x:Name="SaveDataButton"
+                    Content="Save Data"
+                    Click="MenuOption_Click"
+                    Width="100" Height="30"
+                    Background="{x:Null}"
+                    BorderBrush="{x:Null}"/>
+                <Button
+                    Grid.Row="2"
+                    x:Name="NextButton"
+                    Content="Next"
+                    Click="MenuOption_Click"
+                    Width="100" Height="30"
+                    Background="{x:Null}"
+                    BorderBrush="{x:Null}"/>
+                <Button
+                    Grid.Row="3"
+                    x:Name="PreviousButton"
+                    Content="Previous"
+                    Click="MenuOption_Click"
+                    Width="100" Height="30"
+                    Background="{x:Null}"
+                    BorderBrush="{x:Null}"/>
+            </Grid>
+        </Popup>
+    </Grid>
+</Window>
