@@ -5,13 +5,15 @@ using System.Text;
 
 namespace SensorManager
 {
-    class DataProcessing
+    /// <summary>Provides sorting, searching, averaging, and tabular conversion for sensor datasets.</summary>
+    public class DataProcessing
     {
         // Shared processing instance used by the window.
         private static DataProcessing? _instance;
 
         private DataProcessing() { }
 
+        /// <summary>Gets the shared data-processing instance.</summary>
         public static DataProcessing Instance
         {
             get
@@ -21,6 +23,12 @@ namespace SensorManager
             }
         }
 
+        /// <summary>Searches an ascending numeric column for a value using binary search.</summary>
+        /// <param name="array">A dataset whose first row contains column names.</param>
+        /// <param name="column">The name of the column to search.</param>
+        /// <param name="value">The integer value to find.</param>
+        /// <returns>The zero-based data-row index, or -1 if the column or value is not found.</returns>
+        /// <remarks>The selected column must be sorted in ascending numeric order.</remarks>
         public int BinarySearch(string[,] array, string column, int value)
         {
             int rowCount = array.GetLength(0);
@@ -65,6 +73,10 @@ namespace SensorManager
             return -1;
         }
 
+        /// <summary>Checks whether a column is sorted for use with numeric binary search.</summary>
+        /// <param name="array">A dataset whose first row contains column names.</param>
+        /// <param name="column">The name of the column to check.</param>
+        /// <returns>True when numeric values are ascending and any nonnumeric values follow them.</returns>
         public bool IsSorted(string[,] array, string column)
         {
             int columnIndex = -1;
@@ -104,6 +116,10 @@ namespace SensorManager
             return true;
         }
 
+        /// <summary>Sorts dataset rows in ascending numeric order by the selected column.</summary>
+        /// <param name="array">A dataset whose first row contains column names.</param>
+        /// <param name="column">The name of the column used to sort rows.</param>
+        /// <returns>The sorted dataset; the input array is modified in place.</returns>
         public String[,] SortData(String[,] array, string column)
         {
             int rowCount = array.GetLength(0);
@@ -145,6 +161,9 @@ namespace SensorManager
         }
 
 
+        /// <summary>Calculates the average of numeric cells in each dataset column.</summary>
+        /// <param name="array">A dataset whose first row contains column names.</param>
+        /// <returns>One formatted average per column, or "N/A" if that column has no numeric values.</returns>
         public String[] CalcAvarge(String[,] array)
         {
             int rowCount = array.GetLength(0);
@@ -168,6 +187,9 @@ namespace SensorManager
             return averages;
         }
 
+        /// <summary>Converts a header-first dataset into a <see cref="DataTable"/>.</summary>
+        /// <param name="data">A two-dimensional array with column names in its first row.</param>
+        /// <returns>A table containing the dataset rows and columns.</returns>
         public DataTable ConvertToDataTable(string[,] data)
         {
             DataTable table = new DataTable();
@@ -200,6 +222,9 @@ namespace SensorManager
             return table;
         }
 
+        /// <summary>Converts column averages into a single-row table for display.</summary>
+        /// <param name="data">The formatted average for each column.</param>
+        /// <returns>A table with one row containing the supplied averages.</returns>
         public DataTable ConvertToAverageDataTable(string[] data)
         {
             DataTable table = new DataTable();

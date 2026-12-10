@@ -213,6 +213,7 @@
                             HorizontalScrollBarVisibility="Disabled"
                             VerticalScrollBarVisibility="Disabled"
                             HeadersVisibility="None"
+                            MinHeight="20"
                             ColumnWidth="*" />
 
                         <Grid Grid.Row="5">

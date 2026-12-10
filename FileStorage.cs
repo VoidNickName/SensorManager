@@ -5,15 +5,25 @@ using System.Text;
 
 namespace SensorManager
 {
-    class FileStorage
+    /// <summary>Loads sensor datasets and saves datasets in the supported file formats.</summary>
+    public class FileStorage
     {
+        /// <summary>Gets the path supplied when this storage instance was created.</summary>
         public string path { get; private set; }
 
+        /// <summary>Creates a storage helper associated with the supplied path.</summary>
+        /// <param name="path">The initial path associated with this instance.</param>
         public FileStorage(string path)
         {
             this.path = path;
         }
 
+        /// <summary>Loads a dataset and appends it to the caller-provided collection.</summary>
+        /// <param name="path">The source .bin, .dat, or .csv file path.</param>
+        /// <param name="datasets">The collection that receives the loaded dataset after a successful read.</param>
+        /// <exception cref="ArgumentNullException"><paramref name="datasets"/> is null.</exception>
+        /// <exception cref="IOException">The source file cannot be read.</exception>
+        /// <exception cref="InvalidDataException">The file format or contents are invalid.</exception>
         public void LoadData(string path, List<string[,]> datasets)
         {
             ArgumentNullException.ThrowIfNull(datasets);
@@ -22,6 +32,11 @@ namespace SensorManager
             datasets.Add(loadedData);
         }
 
+        /// <summary>Loads a single dataset from a supported file.</summary>
+        /// <param name="path">The source .bin, .dat, or .csv file path.</param>
+        /// <returns>The loaded data as a two-dimensional array with column names in row zero.</returns>
+        /// <exception cref="IOException">The source file cannot be read.</exception>
+        /// <exception cref="InvalidDataException">The extension or file contents are unsupported or invalid.</exception>
         public string[,] LoadData(string path)
         {
             // Keep legacy text .dat and optional .csv loading separate from binary .bin files.
@@ -112,6 +127,11 @@ namespace SensorManager
             return data;
         }
 
+        /// <summary>Saves a dataset to the application's binary .bin format.</summary>
+        /// <param name="path">The destination path, which must have a .bin extension.</param>
+        /// <param name="data">The dataset to write, including its header row.</param>
+        /// <exception cref="InvalidDataException">The destination does not use the .bin extension.</exception>
+        /// <exception cref="IOException">The destination file cannot be written.</exception>
         public void SaveData(string path, string[,] data)
         {
             if (Path.GetExtension(path).ToLower() != ".bin")

@@ -314,6 +314,20 @@ namespace SensorManager
 
         private void LimitTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
+            const string invalidLimitsMessage = "Lower limit cannot be greater than upper limit.";
+            if (double.TryParse(LowerLimitTextBox.Text, out double lowerLimit)
+                && double.TryParse(UpperLimitTextBox.Text, out double upperLimit)
+                && lowerLimit > upperLimit)
+            {
+                FeedbackLabel.Content = invalidLimitsMessage;
+                return;
+            }
+
+            if (FeedbackLabel.Content?.ToString() == invalidLimitsMessage)
+            {
+                FeedbackLabel.Content = string.Empty;
+            }
+
             ApplySensorColors();
         }
 
